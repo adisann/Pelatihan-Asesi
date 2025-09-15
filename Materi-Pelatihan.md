@@ -1,113 +1,137 @@
-#  Materi Pelatihan Data Analyst: Studi Kasus Analisis Pasar Mobil Eropa
+# Panduan Data Analyst: Studi Kasus Analisis Pasar Mobil Eropa
 
-Studi kasus yang digunakan adalah **Analisis Data Penjualan Mobil di Uni Eropa dari tahun 2015 hingga 2023**.
+Panduan ini menjelaskan langkah-langkah analisis data menggunakan studi kasus **Analisis Data Penjualan Mobil di Uni Eropa dari tahun 2015 hingga 2023**.
 
 ## 1. Identifikasi Kebutuhan Data
 
-Setiap proyek analisis data dimulai dari pertanyaan "Data apa yang dibutuhkan dan untuk apa datanya?". Ini adalah konsep fundamental pada setiap memulai proyek analisis data.
+Setiap proyek analisis data dimulai dari pertanyaan sederhana: "Data apa yang dibutuhkan dan untuk apa?". Ini adalah langkah paling penting sebelum memulai analisis.
 
-#### a. Tentukan Aset Data Organisasi dan Aspek Pengelolaannya
+### a. Menentukan Data yang Akan Digunakan
 
-Dalam konteks ini, **aset data** yang digunakan adalah `EUROPEAN VEHICLE MARKET STATISTICS 2024-25.pdf`. Aset ini berisi data historis penjualan mobil di berbagai negara Eropa.
+Dalam proyek ini, data utama adalah **`EUROPEAN VEHICLE MARKET STATISTICS 2024-25.pdf`**. File ini berisi informasi penjualan mobil di berbagai negara Eropa.
 
-**Aspek pengelolaannya** mencakup:
-* **Sumber**: Data berasal dari dokumen PDF internal yang diberikan oleh "asesor" atau pemangku kepentingan.
-* **Aksesibilitas**: Data sudah tersedia, namun dalam format yang tidak terstruktur (PDF), sehingga perlu diekstrak terlebih dahulu.
-* **Kualitas**: Perlu untuk memeriksa apakah data ini akurat, lengkap, dan konsisten dari tahun ke tahun.
+**Hal-hal yang perlu diperhatikan**:
+- **Sumber Data**: File PDF yang diberikan oleh pembimbing atau klien
+- **Format Data**: PDF yang perlu diubah ke format yang lebih mudah diolah (seperti Excel)
+- **Kualitas Data**: Perlu dicek apakah datanya lengkap dan benar
 
-#### b. Lakukan Identifikasi Tipe Model Operasional Data
+### b. Menentukan Jenis Analisis yang Akan Dilakukan
 
-Model operasional data adalah "cara menggunakan data". Untuk proyek ini, akan diterapkan beberapa model:
-* **Analisis Deskriptif**: Menjelaskan "apa yang terjadi" pada data historis. Contoh: *Berapa total penjualan mobil di Jerman pada tahun 2023?* atau *Merek mobil mana yang paling populer?*
-* **Analisis Diagnostik**: Mencari tahu "mengapa sesuatu terjadi". Contoh: *Mengapa penjualan mobil listrik meningkat tajam di Swedia?*
-* **Analisis Prediktif**: Memprediksi "apa yang akan terjadi" di masa depan. Contoh: *Berapa prediksi total penjualan mobil di setiap negara pada tahun 2024?*
+Ada beberapa jenis analisis yang bisa dilakukan:
+
+- **Analisis Deskriptif**: Menjawab "apa yang terjadi?"
+  - Contoh: Berapa total penjualan mobil di Jerman tahun 2023?
+  - Contoh: Merek mobil apa yang paling laris?
+
+- **Analisis Diagnostik**: Menjawab "mengapa hal itu terjadi?"
+  - Contoh: Mengapa penjualan mobil listrik naik drastis di Swedia?
+
+- **Analisis Prediktif**: Menjawab "apa yang akan terjadi?"
+  - Contoh: Berapa prediksi penjualan mobil tiap negara di tahun 2024?
 
 ---
 
 ## 2. Mengambil Data
 
-Setelah tahu data apa yang dibutuhkan, langkah selanjutnya adalah mengambilnya. Dalam dunia nyata, proses ini bisa sangat bervariasi.
+Setelah tahu data apa yang dibutuhkan, langkah selanjutnya adalah mengambil datanya. Cara mengambil data bisa berbeda-beda tergantung sumbernya.
 
-#### a. Tentukan Tools Pengambilan Data Sesuai Tujuan Teknis
+### a. Memilih Tools untuk Mengambil Data
 
-Tujuan teknis kita adalah mengubah data dari PDF yang sulit diolah menjadi format tabel yang rapi (seperti file CSV atau Excel).
+Tujuan: Mengubah data dari file PDF yang susah diolah menjadi file Excel atau CSV yang mudah dianalisis.
 
-* **Kasus Saat Ini**: Data sudah diberikan dalam bentuk file PDF. Tools yang bisa digunakan adalah:
-    * **Python**: Dengan library seperti `PyMuPDF` atau `Tabula-py` untuk mengekstrak tabel dari PDF secara otomatis.
-    * **Manual Copy-Paste**: Untuk data yang tidak terlalu besar, penyalinan manual bisa menjadi opsi, meskipun rentan terhadap kesalahan.
-    * **Ekstrak ke Excel**: Data dapat diekstrak bisa melalui website online, bisa mencari dengan keyword "pdf to excel" atau "ekstrak pdf ke excel", dengan tujuan untuk mempermudah penggunaan data. 
+**Tools yang bisa digunakan**:
+- **Python**: Menggunakan library khusus untuk membaca PDF
+- **Copy-paste manual**: Untuk data yang tidak terlalu banyak
+- **Website converter**: Menggunakan website online untuk mengubah PDF ke Excel
 
-* **Skenario Lain**:
-    * **Database**: Menggunakan SQL (Structured Query Language) untuk mengambil data dari database perusahaan.
-    * **API (Application Programming Interface)**: Mengambil data dari layanan web seperti media sosial atau data cuaca.
-    * **Web Scraping**: Mengekstrak data langsung dari halaman web menggunakan tools seperti `BeautifulSoup` atau `Scrapy` di Python.
+**Tools lain untuk sumber data berbeda**:
+- **SQL**: Untuk mengambil data dari database
+- **API**: Untuk mengambil data dari aplikasi web
+- **Web scraping**: Untuk mengambil data langsung dari website
 
-##### Praktek Pengambilan Data 
-- Mengekstrak Menggunakan Website
-Salah satu website yang dapat digunakan adalah [ilovepdf.com](https://www.ilovepdf.com/pdf_to_excel).
-![Tampilan halaman ilovepdf.com](<Gambar/Tampilan Ilovepdf.png>)
-Langkah-langkah yang dibutuhkan sangat singkat:
-1. Pilih file PDF yang akan digunakan
-2. Konversikan langsung
-3. Unduh file hasil konversi
-Setelah semua itu akan mendapatkan file excel yang **siap** untuk **dirapikan**
+### Praktik Mengambil Data
+
+**Menggunakan Website Converter**
+
+Salah satu website yang mudah digunakan adalah [ilovepdf.com](https://www.ilovepdf.com/pdf_to_excel).
+
+![Tampilan halaman ilovepdf.com](Gambar/Tampilan%20Ilovepdf.png)
+
+Langkah-langkahnya sangat mudah:
+1. Pilih file PDF yang mau diubah
+2. Klik tombol convert
+3. Download hasilnya
+
+Hasilnya adalah file Excel yang siap untuk dibersihkan dan dirapikan.
+
 ---
 
-## 3. Mengintegrasikan Data
+## 3. Menggabungkan Data
 
-Data sering kali datang dari berbagai sumber atau dalam format yang terpecah-pecah. Tugas kita adalah menyatukannya.
+Data biasanya tersebar di beberapa tempat atau format yang berbeda. Tugas ini adalah menyatukan semua data menjadi satu.
 
-#### a. Integritas Data Diperiksa Sesuai Tujuan Teknis
+### a. Memeriksa Kualitas Data Setelah Digabung
 
-Data kita terpisah per tahun di halaman yang berbeda dalam PDF. Proses integrasi melibatkan penggabungan semua data ini menjadi satu tabel utama.
+Data dalam PDF biasanya terpisah per tahun di halaman yang berbeda. Proses ini menggabungkan semua data menjadi satu tabel besar.
 
-**Pemeriksaan Integritas Data** adalah proses memastikan data tetap akurat dan konsisten setelah digabungkan. Hal-hal yang perlu diperiksa:
-1.  **Konsistensi Kolom**: Pastikan nama kolom dan urutannya sama untuk setiap tahun. Jika ada perbedaan (misalnya, "CO2" di satu tahun dan "CO2 emissions" di tahun lain), kita harus menstandarkannya.
-2.  **Format Data**: Pastikan tipe data di setiap kolom konsisten. Angka harus dalam format numerik, teks sebagai string, dan sebagainya.
-3.  **Duplikasi**: Periksa apakah ada baris data yang terduplikasi setelah penggabungan.
+**Yang perlu diperiksa**:
+1. **Nama kolom**: Pastikan nama kolom sama untuk semua tahun
+2. **Format data**: Pastikan angka tetap berbentuk angka, teks tetap berbentuk teks
+3. **Data duplikat**: Pastikan tidak ada data yang muncul dua kali
 
-Langkah praktisnya adalah membuat satu *master file* (misalnya, `european_car_sales_2015_2023.csv`) yang berisi semua data dari tahun 2015 hingga 2023.
-##### Praktek Integrasi Data 
-- Membersihkan manual
-![Tampilan Data Awal](<Gambar/Tampilan Data Awal.png>)
-Data yang didapatkan setelah proses konversi adalah seperti ini, dan data ini masih butuh pembersihan, pengaturan format, pengecekan data, dan lainnya. Hal yang paling awal perlu dilakukan adalah membuat data menjadi lebih terstruktur, langkah-langkahnya adalah:
-1. Memisahkan Data per tahun, dan per kategori (apakah *brand* / *country*)
-![Contoh Hasil Pemisahan Data di Excel](<Gambar/Contoh Hasil Pemisahan Data di Excel.png>)
-2. Gunakan Python/Peralatan Lain untuk Pemformatan Data
-2. Gabungkan Data per Kategori untuk Membentuk Data Master
-![Contoh Penggabungan Kategori Brand](<Gambar/Contoh Penggabungan Kategori Brand.png>)
-3. Ekspor Data Menjadi Excel
+Hasil akhirnya adalah satu file master (contoh: `european_car_sales_2015_2023.csv`) yang berisi semua data dari 2015-2023.
+
+### Praktik Menggabungkan Data
+
+**Membersihkan Data Secara Manual**
+
+![Tampilan Data Awal](Gambar/Tampilan%20Data%20Awal.png)
+
+Data hasil convert dari PDF biasanya masih berantakan. Perlu dibersihkan dulu:
+
+1. **Pisahkan data**: Bagi data berdasarkan tahun dan kategori (brand atau negara)
+   ![Contoh Hasil Pemisahan Data di Excel](Gambar/Contoh%20Hasil%20Pemisahan%20Data%20di%20Excel.png)
+
+2. **Rapikan format**: Gunakan Excel atau Python untuk merapikan format
+
+3. **Gabungkan data**: Satukan semua data per kategori
+   ![Contoh Penggabungan Kategori Brand](Gambar/Contoh%20Penggabungan%20Kategori%20Brand.png)
+
+4. **Simpan hasil**: Export ke format Excel untuk analisis selanjutnya
+
 ---
 
-## 4. Menelaah Data (Exploratory Data Analysis - EDA)
+## 4. Menjelajahi Data (Exploratory Data Analysis)
 
-Ini adalah fase untuk "berkenalan" dengan data. Tujuannya adalah untuk menemukan pola, anomali, dan pemahaman awal.
+Tahap ini adalah proses "berkenalan" dengan data. Tujuannya untuk mengetahui pola, keanehan, dan informasi awal dari data.
 
-#### a. Lakukan Analisis Tipe dan Relasi Data
+### a. Menganalisis Jenis Data dan Hubungannya
 
-Pertama, identifikasi tipe data setiap kolom:
-* **Kategorikal**: Data yang merepresentasikan kategori. Contoh: `Country`, `Brand`.
-* **Numerik**: Data yang berupa angka. Contoh: `Total new sales/registrations`, `Engine Power [kW]`, `CO2 WLTP [g/km]`.
+**Jenis-jenis data**:
+- **Data Kategori**: Data yang berupa kelompok atau kategori (contoh: `Country`, `Brand`)
+- **Data Angka**: Data berupa angka (contoh: `Total Sales`, `Engine Power`, `CO2 Emission`)
 
-Selanjutnya, kita cari relasi antar data. Contoh hipotesis:
-* *Apakah ada hubungan antara kekuatan mesin (`Engine power`) dengan emisi CO2?* (Bisa diuji dengan scatter plot).
-* *Apakah negara dengan pendapatan per kapita lebih tinggi cenderung membeli mobil listrik lebih banyak?* (Membutuhkan data eksternal untuk pengayaan).
+**Mencari hubungan antar data**:
+- Apakah ada hubungan antara kekuatan mesin dengan emisi CO2?
+- Apakah negara kaya lebih banyak beli mobil listrik?
 
-#### b. Tentukan Karakteristik Data dan Sajikan dengan Visualisasi
+### b. Memahami Karakteristik Data dengan Grafik
 
-Kita gunakan statistik sederhana untuk memahami distribusi data:
-* **Ukuran Pemusatan**: Rata-rata (*mean*), median, modus.
-* **Ukuran Sebaran**: Standar deviasi, rentang nilai (minimum dan maksimum).
+**Statistik sederhana**:
+- **Rata-rata**: Nilai tengah dari semua data
+- **Median**: Nilai di posisi tengah ketika data diurutkan
+- **Range**: Selisih nilai tertinggi dan terendah
 
-Visualisasi adalah cara paling efektif untuk memahami karakteristik data.
-* **Histogram**: Untuk melihat distribusi data numerik (misalnya, distribusi kekuatan mesin).
-* **Bar Chart**: Untuk membandingkan data antar kategori (misalnya, total penjualan per negara).
-* **Line Chart**: Untuk melihat tren dari waktu ke waktu (misalnya, tren penjualan mobil listrik dari 2015-2023).
+**Jenis-jenis grafik**:
+- **Histogram**: Untuk melihat sebaran data angka
+- **Bar Chart**: Untuk membandingkan kategori
+- **Line Chart**: Untuk melihat tren dari waktu ke waktu
 
-##### Praktek Menelaah Data
-Contoh pada praktek ini menggunakan variabel `df_country` dan `df_brand` yang merupakan hasil dari *merging*/penggabungan data per kategori.
-a. Analisis Tipe dan Relasi Data
-Berikut adalah contoh analisis tipe data:
+### Praktik Menjelajahi Data
+
+Menggunakan data `df_country` dan `df_brand` yang sudah digabung.
+
+**a. Menganalisis Jenis Data**
 
 ```python
 print("=== Info df_country ===")
@@ -116,28 +140,29 @@ print(df_country.info(), "\n")
 print("=== Info df_brand ===")
 print(df_brand.info(), "\n")
 ```
-Contoh output
-![Potongan Tipe Data df_country](<Gambar/Potongan Tipe Data df_country.png>)
-Sehingga dapat dilihat bahwa pada bagian kanan ada `Dtype` yang merupakan tipe data dari setiap kolom. Object menandakan data bertipe kategorikal, float/int menandakan data bertipe numerik
 
-Selanjutnya adalah contoh pembuatan relasi antar data:
+![Potongan Tipe Data df_country](Gambar/Potongan%20Tipe%20Data%20df_country.png)
 
+Dari output bisa dilihat tipe data setiap kolom. "Object" artinya kategori, "float/int" artinya angka.
+
+**Melihat hubungan antar data**:
 
 ```python
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-
 plt.figure(figsize=(6,4))
-sns.scatterplot(data=df_brand, x="Engine Power [kW]", y="CO2 [g/km]",)
-plt.title("Relasi Engine Power vs CO2 Emission")
-plt.show() 
+sns.scatterplot(data=df_brand, x="Engine Power [kW]", y="CO2 [g/km]")
+plt.title("Hubungan Engine Power vs CO2 Emission")
+plt.show()
 ```
-![Relasi Engine VS CO2](<Gambar/Relasi Engine VS CO2.png>)
-Hasilnya menunjukkan belum ada relasi yang signifikan antara engine power dengan emisi CO2
 
-b. Karakteristik Data Statistik
-Untuk menunjukkan data statistik, dapat menggunakan kode sebagai berikut:
+![Scatter Plot Engine Power vs CO2](<Gambar/Relasi Engine VS CO2.png>)
+
+Hasilnya menunjukkan tidak ada hubungan yang jelas antara kekuatan mesin dengan emisi CO2.
+
+**b. Statistik Dasar Data**
+
 ```python
 print("\n=== Statistik df_country ===")
 print(df_country.describe(include="all"))
@@ -145,191 +170,202 @@ print(df_country.describe(include="all"))
 print("\n=== Statistik df_brand ===")
 print(df_brand.describe(include="all"))
 ```
-Contoh output
-![Contoh Output Statistika Deskriptif](<Gambar/Contoh Output Statistika Deskriptif.png>)
 
-Atau bisa menggunakan visualisasi seperti histogram, line chart, bar chart.
+![Contoh Output Statistika Deskriptif](Gambar/Contoh%20Output%20Statistika%20Deskriptif.png)
+
+**Membuat grafik**:
+
 ```python
-# Histogram distribusi Engine Power
+# Histogram untuk melihat sebaran Engine Power
 plt.figure(figsize=(6,4))
 sns.histplot(df_brand["Engine Power [kW]"], bins=10, kde=True)
-plt.title("Distribusi Engine Power")
-plt.xlabel("Engine Power [kW]")
-plt.ylabel("Frekuensi")
+plt.title("Sebaran Engine Power")
 plt.show()
 ```
-![Histogram Engine Power](<Gambar/Histogram Engine Power.png>)
+
+![Histogram Engine Power](Gambar/Histogram%20Engine%20Power.png)
+
 ```python
-# Bar chart total sales per Brand
+# Bar chart untuk membandingkan total sales per brand
 plt.figure(figsize=(12,8))
 sns.barplot(data=df_brand, x="Total Sales", y="Brand", estimator=sum)
-plt.title("Total Sales per Brand")
+plt.title("Total Penjualan per Brand")
 plt.show()
 ```
-![Barchart Sales per Brand](<Gambar/Barchart Sales per Brand.png>)
+
+![Barchart Sales per Brand](Gambar/Barchart%20Sales%20per%20Brand.png)
+
 ```python
-# Line chart tren Total Sales per tahun
+# Line chart untuk melihat tren penjualan per tahun
 plt.figure(figsize=(6,4))
 sns.lineplot(data=df_country, x="Year", y="Total Sales", marker="o")
 plt.title("Tren Penjualan per Tahun")
 plt.show()
 ```
-![Tren Penjualan per Tahun](<Gambar/Tren Penjualan per Tahun.png>)
+
+![Tren Penjualan per Tahun](Gambar/Tren%20Penjualan%20per%20Tahun.png)
 
 ---
 
-## 5. Memvalidasi Data
+## 5. Memeriksa dan Membersihkan Data
 
-Tidak ada data yang sempurna. Validasi adalah proses untuk memastikan data kita sebersih dan selengkap mungkin.
+Tidak ada data yang sempurna. Tahap ini memastikan data sebersih dan selengkap mungkin.
 
-#### a. Lakukan Pengecekan Kelengkapan Data
+### a. Mencari Data yang Hilang
 
-Kita harus mencari **missing values** (data yang hilang atau kosong).
-Misalnya dari data 2023:
+Perlu dicari **missing values** (data kosong atau hilang).
+
+Contoh dari data 2023:
 > Tesla `308,404` `3` `0` `0` `0` `100` `0` `253` **–** `1992` `0`
 
-Perhatikan, kolom `Engine size [ccm]` untuk **Tesla** kosong (ditandai dengan "–"). Ini masuk akal karena mobil listrik murni tidak memiliki mesin pembakaran internal, sehingga tidak ada 'ccm'. Ini adalah contoh *missing value* yang disengaja. Namun, jika data `Total new sales` yang kosong, itu adalah masalah yang harus ditangani.
+Perhatikan, kolom `Engine size [ccm]` untuk Tesla kosong (tanda "–"). Ini wajar karena mobil listrik tidak punya mesin bensin. Tapi kalau `Total Sales` yang kosong, itu masalah besar.
 
-#### b. Buatlah Rekomendasi Kelengkapan Data
+### b. Cara Mengatasi Data yang Hilang
 
-Tergantung pada kasusnya, ada beberapa cara menangani data yang hilang:
-1.  **Hapus Baris (Deletion)**: Jika jumlah data yang hilang sangat sedikit, kita bisa menghapus baris tersebut.
-2.  **Isi dengan Nilai Statistik (Imputation)**: Mengisi nilai yang hilang dengan rata-rata, median, atau modus dari kolom tersebut.
-3.  **Biarkan Apa Adanya**: Dalam kasus seperti `Engine size` untuk Tesla, membiarkannya kosong atau mengisinya dengan 0 adalah pilihan yang tepat karena memang tidak ada nilainya.
-4.  **Cari Data Sebenarnya**: Jika memungkinkan, cara terbaik adalah mencari data yang benar dari sumber aslinya.
+Ada beberapa cara mengatasi data yang hilang:
 
-##### Praktek Menelaah Data
-a. Pengecekan Kelengkapan Data
+1. **Hapus baris**: Kalau data yang hilang sedikit, hapus saja baris tersebut
+2. **Isi dengan rata-rata**: Ganti data yang hilang dengan nilai rata-rata
+3. **Biarkan kosong**: Kalau memang wajar kosong (seperti Engine size Tesla)
+4. **Cari data asli**: Cara terbaik adalah mencari data yang benar
+
+### Praktik Memeriksa Data
+
+**a. Mencari data yang hilang**
 
 ```python
-print("=== Nilai Hilang df_country ===")
+print("=== Data Hilang df_country ===")
 print(df_country.isnull().sum())
-print("\n=== Nilai Hilang df_brand ===")
+print("\n=== Data Hilang df_brand ===")
 print(df_brand.isnull().sum())
 ```
-Contoh Output
-![Contoh Nilai Hilang df_country](<Gambar/Contoh Nilai Hilang df_country.png>)
-b. Rekomendasi Kelengkapan Data
+
+![Contoh Nilai Hilang df_country](Gambar/Contoh%20Nilai%20Hilang%20df_country.png)
+
+**b. Cara mengatasinya**
+
 ```python
-# 1. Hapus baris dengan missing value
+# 1. Hapus baris yang ada data hilang
 df_country_drop = df_country.dropna()
 df_brand_drop = df_brand.dropna()
 
-# 2. Isi dengan median
+# 2. Isi dengan nilai tengah (median)
 df_country_fill = df_country.fillna(df_country.median(numeric_only=True))
 df_brand_fill = df_brand.fillna(df_brand.median(numeric_only=True))
 
-# 3. Biarkan apa adanya (contoh Engine size Tesla diisi 0)
+# 3. Perlakuan khusus (Engine size Tesla = 0)
 df_brand_special = df_brand.copy()
 df_brand_special.loc[df_brand_special["Brand"] == "Tesla", "Engine size [cc]"] = 0
 ```
 
 ---
 
-## 6. Menentukan Objek Data
+## 6. Menentukan Focus Analisis
 
-Setelah data bersih dan tervalidasi, perlu mendefinisikan secara jelas apa yang menjadi objek analisis.
+Setelah data bersih, perlu menentukan dengan jelas apa yang mau dianalisis.
 
-#### a. Tentukan Kriteria dan Teknik Pemilihan Data
+### a. Menentukan Kriteria dan Cara Memilih Data
 
-Berdasarkan instruksi, fokus pada data spesifik untuk analisis tertentu.
-* **Kriteria**: Data tahun 2023.
-* **Teknik Pemilihan**: Melakukan *filtering* atau penyaringan pada dataset utama untuk hanya mengambil data dari tahun tersebut.
+Berdasarkan instruksi, focus pada data tertentu:
+- **Kriteria**: Data tahun 2023
+- **Cara**: Filter data untuk hanya mengambil data 2023 saja
 
-#### b. Tentukan Attributes (Columns) dan Records (Rows) Data
+### b. Memahami Struktur Data
 
-Ini adalah konsep fundamental dalam data terstruktur.
-* **Attributes (Kolom)**: Ini adalah karakteristik atau properti dari setiap catatan. Dalam data, *attributes* adalah:
-    * `Country` atau `Brand` (tergantung pada tabelnya)
-    * `Total new sales/registrations`
-    * `Total new sales/registrations [%]`
-    * `Diesel [%]`
-    * `Full hybrid (excl. plug-in hybrid) [%]`
-    * `Plug-in hybrid [%]`
-    * `Battery electric / fuel cell [%]`
-    * `Natural gas (mono-/bivalent, incl. LPG) [%]`
-    * `Engine Power [kW]`
-    * `Engine size [ccm]`
-    * `Mass in running order [kg]`
-    * `CO2 WLTP [g/km]`
-    * dst
+Konsep dasar struktur data:
 
-* **Records (Baris)**: Ini adalah satu entitas atau observasi tunggal dalam dataset. Setiap baris mewakili data untuk satu kategori pada waktu tertentu.
-    * Dalam tabel per negara, satu *record* adalah data agregat untuk satu negara. Contoh: **Germany**, **France**, **Italy**.
-    * Dalam tabel per merek, satu *record* adalah data agregat untuk satu merek mobil. Contoh: **VW**, **Toyota**, **BMW**.
+**Kolom (Attributes)** - Karakteristik atau sifat dari setiap data:
+- `Country` atau `Brand`
+- `Total new sales/registrations`
+- `Diesel [%]`
+- `Engine Power [kW]`
+- `CO2 [g/km]`
+- Dan kolom lainnya
 
-Jadi, untuk data ini:
+**Baris (Records)** - Satu entitas atau objek dalam data:
+- Dalam tabel negara: satu baris = data untuk satu negara
+- Dalam tabel brand: satu baris = data untuk satu merek mobil
+
+**Contoh**:
 `Germany 2,764,496 26 22 3.4 6.3 18.9 0.5 134 1724 1632 113`
 
-* **Record**: Merepresentasikan data untuk negara **Germany**.
-* **Attributes**: `Total new sales/registrations` adalah `2,764,496`, `Diesel [%]` adalah `22`, `Engine Power [kW]` adalah `134`, dan seterusnya.
+- **Baris ini**: Data untuk negara Germany
+- **Kolomnya**: Total sales = 2,764,496, Diesel = 22%, Engine Power = 134 kW, dll.
 
 ---
 
 ## 7. Membuat Business Intelligence
 
-Ini adalah inti dari pekerjaan kita: mengubah data menjadi wawasan yang bisa ditindaklanjuti.
+Ini adalah bagian inti: mengubah data menjadi informasi yang berguna untuk pengambilan keputusan.
 
-#### a. Membuat Dashboard
+### a. Membuat Dashboard
 
-**Dashboard** adalah kumpulan visualisasi data yang menyajikan informasi penting secara ringkas. Untuk proyek ini, dashboard bisa berisi:
-* Grafik pangsa pasar (pie chart) untuk merek-merek mobil teratas.
-* Grafik tren (line chart) penjualan dari 2015-2023.
-* Filter interaktif untuk memilih tahun atau negara tertentu.
+**Dashboard** adalah kumpulan grafik yang menampilkan informasi penting secara ringkas. Dashboard untuk proyek ini bisa berisi:
+- Pie chart untuk pangsa pasar merek mobil
+- Line chart untuk tren penjualan 2015-2023
+- Filter untuk memilih tahun atau negara tertentu
 
-##### Praktek Pembuatan Dashboard
-Buka aplikasi pembuat dashboard, seperti Tableau, PowerBI, Looker, dan lainnya. Dalam contoh ini akan menggunakan Tableau, dengan langkah-langkah:
-1. Buka Aplikasi
-![Halaman Awal Tableau](<Gambar/Halaman Awal Tableau.png>)
-2. Pilih File Excel Gabungan yang Telah Diekspor Tadi
-![Halaman Data Tableau](<Gambar/Halaman Data Tableau.png>)
-3. Masuk ke Sheet 1
-![Halaman Awal Sheet 1](<Gambar/Halaman Awal Sheet 1.png>)
-4. Membuat PieChart, dengan cara membuat sets, dan membuat calculated field
-![Membuat Pie Chart Tableau](<Gambar/Membuat Pie Chart Tableau.png>)
-![Membuat Sets](<Gambar/Membuat Sets.png>)
-![Membuat Calculated Field](<Gambar/Membuat Calculated Field.png>)
-Berikut contoh hasil pie chart-nya
-![Contoh Hasil Pie Chart](<Gambar/Contoh Hasil Pie Chart.png>)
-5. Buat Line Chart
-![Membuat Line Chart Tren Penjualan](<Gambar/Membuat Line Chart Tren Penjualan.png>)
-6. Buat Dashboard
-Dari hasil pie chart dan line chart tadi, gabungkan chart-nya dan jadikan 1 dashboard interaktif yang memiliki filter. Berikut adalah contoh dari dashboard-nya
-![Contoh Dashboard](<Gambar/Contoh Dashboard.png>)
+### Praktik Membuat Dashboard
 
-#### b. Analisis Keterkaitan (Data Tahun 2023)
+**Menggunakan Tableau**:
 
-1.  **Vehicle mass in running order by country**:
-    * **Tujuan**: Memahami apakah ada perbedaan rata-rata berat kendaraan antar negara.
-    * **Visualisasi**: **Bar chart** atau **Box plot**. Bar chart akan menunjukkan rata-rata berat per negara, sedangkan box plot akan menunjukkan distribusi berat (termasuk median, kuartil, dan outlier).
+1. **Buka aplikasi Tableau**
+   ![Halaman Awal Tableau](Gambar/Halaman%20Awal%20Tableau.png)
 
-Contoh hasil visualisasi: ![Contoh Visualisasi Vehicle Mass in Running Order](<Gambar/Contoh Visualisasi Vehicle Mass in Running Order.png>)
+2. **Import file Excel yang sudah disiapkan**
+   ![Halaman Data Tableau](Gambar/Halaman%20Data%20Tableau.png)
 
-2.  **Engine power by brand**:
-    * **Tujuan**: Mengetahui merek mana yang cenderung memproduksi mobil dengan mesin paling kuat.
-    * **Visualisasi**: **Bar chart** yang diurutkan dari yang tertinggi ke terendah untuk menunjukkan rata-rata kekuatan mesin per merek.
+3. **Masuk ke worksheet**
+   ![Halaman Awal Sheet 1](Gambar/Halaman%20Awal%20Sheet%201.png)
 
-Contoh hasil visualisasi: ![Contoh Hasil Visualisasi Engine Power by Brand](<Gambar/Contoh Hasil Visualisasi Engine Power by Brand.png>)
-#### c. Analisis Tren Penjualan Mobil Ramah Lingkungan (2015-2023)
+4. **Buat Pie Chart**
+   ![Membuat Pie Chart Tableau](Gambar/Membuat%20Pie%20Chart%20Tableau.png)
+   ![Membuat Sets](Gambar/Membuat%20Sets.png)
+   ![Membuat Calculated Field](Gambar/Membuat%20Calculated%20Field.png)
+   
+   **Hasil Pie Chart**:
+   ![Contoh Hasil Pie Chart](Gambar/Contoh%20Hasil%20Pie%20Chart.png)
 
-1.  **Definisi**: Mobil ramah lingkungan di sini adalah gabungan dari `Full hybrid`, `Plug-in hybrid`, dan `Battery electric`. Perlu membuat kolom baru yang menjumlahkan persentase ketiganya.
-2.  **Analisis**:
-    * **Berdasarkan Negara**: Buat **line chart** yang menunjukkan pertumbuhan persentase penjualan mobil ramah lingkungan dari tahun ke tahun untuk beberapa negara kunci (misalnya, Swedia, Belanda, Jerman).
-    * **Berdasarkan Merek**: Buat **stacked bar chart** untuk melihat merek mana yang paling berkontribusi pada penjualan mobil ramah lingkungan setiap tahunnya.
+5. **Buat Line Chart**
+   ![Membuat Line Chart Tren Penjualan](Gambar/Membuat%20Line%20Chart%20Tren%20Penjualan.png)
 
-Contoh hasil visualisasi berdasarkan negara: ![Visualisasi Tren Penjualan Mobil Ramah Lingkungan di 3 Negara Teratas](<Gambar/Visualisasi Tren Penjualan Mobil Ramah Lingkungan di 3 Negara Teratas.png>)
+6. **Gabungkan jadi Dashboard**
+   ![Contoh Dashboard](Gambar/Contoh%20Dashboard.png)
 
-Contoh hasil visualisasi berdasarkan brand: ![Visualisasi Berdasarkan Brand](<Gambar/Visualisasi Berdasarkan Brand.png>)
+### b. Analisis Hubungan Data (Fokus Tahun 2023)
 
-#### d. Prediksi (Forecast) Penjualan untuk Tahun 2024
+**1. Berat Mobil per Negara**
+- **Tujuan**: Melihat apakah ada perbedaan berat mobil antar negara
+- **Grafik**: Bar chart untuk rata-rata berat mobil per negara
 
-* **Tujuan**: Memperkirakan total penjualan (`total new sales/registrations`) untuk setiap negara di tahun 2024.
-* **Metode**:
-    * **Model Sederhana**: Menggunakan **Regresi Linear** berdasarkan data tren dari 2015-2023. Sumbu X adalah Tahun, dan Sumbu Y adalah Total Penjualan. Model ini akan menghasilkan garis tren yang bisa diekstrapolasi ke tahun 2024.
-    * **Model Time Series**: Untuk hasil yang lebih canggih, bisa menggunakan model seperti ARIMA atau Prophet, tetapi regresi linear adalah titik awal yang baik.
+![Contoh Visualisasi Vehicle Mass in Running Order](Gambar/Contoh%20Visualisasi%20Vehicle%20Mass%20in%20Running%20Order.png)
 
-##### Praktek Pembuatan Model
-Contoh model yang digunakan disini adalah model sederhana, yaitu Polynomial Regression, karena pola dari peningkatan Total Sales melengkung. Berikut adalah potongan kodenya
+**2. Kekuatan Mesin per Merek**
+- **Tujuan**: Mengetahui merek mana yang paling kuat mesinnya
+- **Grafik**: Bar chart diurutkan dari yang tertinggi ke terendah
+
+![Contoh Hasil Visualisasi Engine Power by Brand](Gambar/Contoh%20Hasil%20Visualisasi%20Engine%20Power%20by%20Brand.png)
+
+### c. Analisis Tren Mobil Ramah Lingkungan (2015-2023)
+
+**Definisi**: Mobil ramah lingkungan = mobil hybrid + plug-in hybrid + mobil listrik
+
+**Analisis**:
+- **Per Negara**: Line chart yang menunjukkan pertumbuhan mobil ramah lingkungan di beberapa negara
+- **Per Merek**: Stacked bar chart untuk melihat kontribusi setiap merek
+
+![Visualisasi Tren Penjualan Mobil Ramah Lingkungan di 3 Negara Teratas](Gambar/Visualisasi%20Tren%20Penjualan%20Mobil%20Ramah%20Lingkungan%20di%203%20Negara%20Teratas.png)
+
+![Visualisasi Berdasarkan Brand](Gambar/Visualisasi%20Berdasarkan%20Brand.png)
+
+### d. Prediksi Penjualan 2024
+
+**Tujuan**: Memperkirakan total penjualan setiap negara di tahun 2024
+
+**Metode**: Menggunakan Polynomial Regression karena pola penjualan membentuk kurva
+
+### Praktik Membuat Model Prediksi
+
 ```python
 import pandas as pd
 import numpy as np
@@ -347,24 +383,20 @@ for country, group in df.groupby("Country"):
     X = group["Year"].values.reshape(-1, 1)
     y = group["Total Sales"].values
 
-    
     if len(group) == 1:
         pred_2024 = y[0]  
-        model_type = "Stagnan (1 data)"
+        model_type = "Data Tetap (1 data)"
     elif len(group) == 2:
-        
         model = LinearRegression().fit(X, y)
         pred_2024 = model.predict([[2024]])[0]
-        model_type = "Linear (2 data)"
+        model_type = "Model Linear (2 data)"
     else:
-        
         poly = PolynomialFeatures(degree=2)
         X_poly = poly.fit_transform(X)
         model = LinearRegression().fit(X_poly, y)
         pred_2024 = model.predict(poly.transform([[2024]]))[0]
-        model_type = "Polynomial (degree 2)"
+        model_type = "Model Kurva (3+ data)"
 
-    
     pred_2024 = max(0, pred_2024)
 
     predictions.append({
@@ -374,10 +406,9 @@ for country, group in df.groupby("Country"):
         "Data Tersedia": len(group)
     })
 
-    
     if len(group) > 1:
         plt.figure(figsize=(6,4))
-        plt.scatter(X, y, label="Data Historis", color='blue', s=60)
+        plt.scatter(X, y, label="Data Sejarah", color='blue', s=60)
         
         if len(group) == 2:
             X_plot = np.linspace(X.min(), 2025, 50).reshape(-1,1)
@@ -389,34 +420,38 @@ for country, group in df.groupby("Country"):
             model_full = LinearRegression().fit(X_poly_full, y)
             X_plot = np.linspace(X.min(), 2025, 100).reshape(-1,1)
             y_plot = model_full.predict(poly.transform(X_plot))
-            plt.plot(X_plot, y_plot, 'r--', label="Tren Kuadratik")
+            plt.plot(X_plot, y_plot, 'r--', label="Tren Kurva")
         
         plt.scatter(2024, pred_2024, color='green', marker='X', s=120, label="Prediksi 2024")
         plt.title(f"{country} — {model_type}")
-        plt.xlabel("Tahun"); plt.ylabel("Total Sales"); plt.legend(); plt.grid(True)
+        plt.xlabel("Tahun")
+        plt.ylabel("Total Sales")
+        plt.legend()
+        plt.grid(True)
         plt.show()
-
 
 hasil = pd.DataFrame(predictions).sort_values("Prediksi 2024", ascending=False)
 print("HASIL PREDIKSI 2024:")
 print(hasil.to_string(index=False, float_format='{:,.0f}'.format))
 ```
-Berikut adalah contoh hasil prediksinya: ![Hasil Prediksi Polynomial](<Gambar/Hasil Prediksi Polynomial.png>)
+
+![Hasil Prediksi Polynomial](Gambar/Hasil%20Prediksi%20Polynomial.png)
 
 ---
 
-## 8. Menyusun Laporan Hasil Analisis
+## 8. Membuat Laporan Hasil Analisis
 
-Langkah terakhir adalah mengkomunikasikan temuan kita. Sebuah analisis yang bagus tidak akan berguna jika tidak dapat dipahami oleh orang lain.
+Langkah terakhir adalah menyampaikan hasil analisis. Analisis yang bagus tidak berguna jika tidak bisa dipahami orang lain.
 
-#### a. Susun Dokumentasi Laporan Sesuai Panduan
+### a. Struktur Laporan yang Baik
 
 Laporan yang baik harus berisi:
-1.  **Ringkasan Eksekutif (Executive Summary)**: Poin-poin temuan utama secara singkat di awal.
-2.  **Pendahuluan**: Latar belakang masalah dan tujuan analisis.
-3.  **Metodologi**: Penjelasan singkat tentang sumber data, tools yang digunakan, dan langkah-langkah analisis yang dilakukan.
-4.  **Hasil dan Pembahasan**: Sajikan visualisasi data dan jelaskan wawasan yang ditemukan. Misalnya, "Penjualan mobil listrik di Swedia menunjukkan pertumbuhan eksponensial, meningkat dari X% di 2015 menjadi Y% di 2023."
-5.  **Prediksi**: Tampilkan hasil forecast untuk tahun 2024 beserta asumsi yang digunakan.
-6.  **Kesimpulan dan Rekomendasi**: Ringkas kembali temuan utama dan berikan rekomendasi bisnis berdasarkan data.
 
-Ingat, ceritakan sebuah **cerita (storytelling)** dengan data. Buat audiens mengerti tidak hanya *apa* yang ditemukan, tetapi juga *mengapa* itu penting.
+1. **Ringkasan**: Poin-poin penting di awal laporan
+2. **Latar Belakang**: Mengapa analisis ini dilakukan dan apa tujuannya
+3. **Cara Kerja**: Penjelasan singkat tentang data yang digunakan dan langkah-langkah analisis
+4. **Hasil**: Tampilkan grafik dan jelaskan temuan yang didapat
+5. **Prediksi**: Hasil ramalan untuk tahun 2024 dengan penjelasan cara membuatnya
+6. **Kesimpulan**: Ringkas temuan utama dan berikan saran berdasarkan data
+
+**Tips penting**: Ceritakan seperti bercerita kepada teman. Pastikan orang yang baca mengerti tidak hanya *apa* yang ditemukan, tetapi juga *mengapa* itu penting dan *apa* yang harus dilakukan selanjutnya.
