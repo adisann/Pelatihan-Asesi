@@ -133,7 +133,7 @@ sns.scatterplot(data=df_brand, x="Engine Power [kW]", y="CO2 [g/km]",)
 plt.title("Relasi Engine Power vs CO2 Emission")
 plt.show() 
 ```
-![alt text](image.png)
+![Relasi Engine VS CO2](<Gambar/Relasi Engine VS CO2.png>)
 Hasilnya menunjukkan belum ada relasi yang signifikan antara engine power dengan emisi CO2
 
 b. Karakteristik Data Statistik
